@@ -6,32 +6,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Choose a Listener | Chatlyfriend</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #f5f0fa;
-     color: #30213f;
+      background: #DCEBFA;
+      color: #102B55;
     }
 
     header {
-      background: #352044;
-      color: white;
+      background: #173B75;
+      color: #DCEBFA;
       text-align: center;
       padding: 35px 20px;
     }
 
     header h1 {
       margin: 0 0 12px;
-      color: #e9c77a;
+      color: #E9CD8D;
     }
 
-    header p {
-      margin: 0;
-      line-height: 1.6;
-    }
+    header p { margin: 0; line-height: 1.6; }
 
     main {
       max-width: 1000px;
@@ -40,7 +38,7 @@
       text-align: center;
     }
 
-    h2 { color: #49305e; }
+    h2 { color: #173B75; }
 
     .intro {
       line-height: 1.7;
@@ -56,17 +54,14 @@
     }
 
     .listener-card {
-      background: white;
-      border: 1px solid #d9c28a;
+      background: #C7DDF3;
+      border: 1px solid #D5AD55;
       border-radius: 16px;
       padding: 28px 20px;
-      box-shadow: 0 4px 14px rgba(40, 20, 55, 0.07);
+      box-shadow: 0 4px 14px rgba(16, 43, 85, 0.08);
     }
 
-    .listener-card h3 {
-      color: #49305e;
-      margin-top: 0;
-    }
+    .listener-card h3 { color: #173B75; margin-top: 0; }
 
     .status {
       color: #28764a;
@@ -74,17 +69,75 @@
       font-size: 14px;
     }
 
+    button {
+      background: #173B75;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    button:hover { background: #28558E; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
     .message {
       padding: 25px;
-      background: white;
+      background: #C7DDF3;
       border-radius: 12px;
       line-height: 1.6;
+    }
+
+    #bookingPanel {
+      display: none;
+      max-width: 480px;
+      margin: 35px auto;
+      padding: 28px;
+      background: #C7DDF3;
+      border: 1px solid #D5AD55;
+      border-radius: 16px;
+      text-align: left;
+    }
+
+    #bookingPanel h2 { text-align: center; }
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #9BB9DA;
+      border-radius: 7px;
+      font-size: 16px;
+      background: #EFF6FD;
+      color: #102B55;
+    }
+
+    .session-info {
+      background: #DCEBFA;
+      padding: 14px;
+      border-radius: 8px;
+      line-height: 1.7;
+      margin: 18px 0;
+    }
+
+    #paymentMessage {
+      margin-top: 15px;
+      text-align: center;
+      line-height: 1.5;
     }
 
     .back-link {
       display: inline-block;
       margin-top: 35px;
-      color: #49305e;
+      color: #173B75;
       text-decoration: none;
       font-weight: bold;
     }
@@ -92,10 +145,11 @@
     footer {
       text-align: center;
       padding: 25px;
-      color: #6d6076;
+      color: #28558E;
     }
   </style>
 </head>
+
 <body>
 
   <header>
@@ -105,6 +159,7 @@
 
   <main>
     <h2>Choose a Listener</h2>
+
     <p class="intro">
       Sometimes, all you need is someone who listens.
       Choose an available listener and have a private,
@@ -115,6 +170,40 @@
       <p class="message">Loading available listeners...</p>
     </div>
 
+    <section id="bookingPanel">
+      <h2>Book Your Conversation</h2>
+
+      <p id="selectedListener"></p>
+
+      <div class="session-info">
+        <strong>Your introductory session</strong><br>
+        45 paid minutes + 15 bonus minutes<br>
+        Total: 60 minutes
+      </div>
+
+      <form id="bookingForm">
+        <label for="clientEmail">Your email address</label>
+        <input
+          type="email"
+          id="clientEmail"
+          placeholder="Enter your email"
+          required
+        >
+
+        <label for="currency">Choose your payment currency</label>
+        <select id="currency" required>
+          <option value="KES">KES – KSh 500</option>
+          <option value="USD">USD – $5</option>
+        </select>
+
+        <button type="submit" id="payButton" style="width:100%">
+          Continue to Payment
+        </button>
+
+        <p id="paymentMessage" role="status"></p>
+      </form>
+    </section>
+
     <a class="back-link" href="index.html">← Back to homepage</a>
   </main>
 
@@ -124,16 +213,30 @@
 
   <script>
     const SUPABASE_URL = "https://qjkfpgrtbpyngectvpyx.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_W7Ibe5HSUugPbl1SpyoMFw_rzoag2l8";
+
+    const SUPABASE_ANON_KEY =
+      "sb_publishable_W7Ibe5HSUugPbl1SpyoMFw_rzoag2l8";
+
+    const API_URL =
+      "https://qjkfpgrtbpyngectvpyx.supabase.co/functions/v1/chatlyfriend-api";
 
     const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
       SUPABASE_ANON_KEY
     );
 
-    async function loadListeners() {
-      const container = document.getElementById("listenerList");
+    const container = document.getElementById("listenerList");
+    const bookingPanel = document.getElementById("bookingPanel");
+    const selectedListenerText =
+      document.getElementById("selectedListener");
 
+    const bookingForm = document.getElementById("bookingForm");
+    const payButton = document.getElementById("payButton");
+    const paymentMessage = document.getElementById("paymentMessage");
+
+    let selectedListenerId = null;
+
+    async function loadListeners() {
       try {
         const { data, error } = await supabaseClient
           .from("listeners")
@@ -152,15 +255,48 @@
           return;
         }
 
-        container.innerHTML = data.map(listener => `
-          <div class="listener-card">
-            <h3>${escapeHTML(listener.name)}</h3>
-            <p class="status">● Available</p>
-          </div>
-        `).join("");
+        container.innerHTML = "";
+
+        data.forEach(listener => {
+          const card = document.createElement("div");
+          card.className = "listener-card";
+
+          const name = document.createElement("h3");
+          name.textContent = listener.name;
+
+          const status = document.createElement("p");
+          status.className = "status";
+          status.textContent = "● Available";
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = "Book this listener";
+
+          button.addEventListener("click", () => {
+            selectedListenerId = listener.id;
+
+            selectedListenerText.textContent =
+              "You selected: " + listener.name;
+
+            bookingPanel.style.display = "block";
+            paymentMessage.textContent = "";
+
+            bookingPanel.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+          });
+
+          card.appendChild(name);
+          card.appendChild(status);
+          card.appendChild(button);
+
+          container.appendChild(card);
+        });
 
       } catch (error) {
         console.error("Listener loading error:", error);
+
         container.innerHTML = `
           <div class="message">
             We couldn't load the listeners right now.
@@ -170,18 +306,66 @@
       }
     }
 
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[character]);
-    }
+    bookingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!selectedListenerId) {
+        paymentMessage.textContent = "Please select a listener first.";
+        return;
+      }
+
+      const email = document.getElementById("clientEmail").value.trim();
+      const currency = document.getElementById("currency").value;
+
+      payButton.disabled = true;
+      payButton.textContent = "Connecting to Paystack...";
+      paymentMessage.textContent = "Please wait. Preparing your payment.";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            action: "initialize",
+            email,
+            listener_id: selectedListenerId,
+            currency
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || result.message || "Payment could not be started."
+          );
+        }
+
+        if (!result.authorization_url) {
+          throw new Error("Paystack did not return a payment link.");
+        }
+
+        paymentMessage.textContent = "Taking you to secure payment...";
+
+        window.location.href = result.authorization_url;
+
+      } catch (error) {
+        console.error("Payment initialization error:", error);
+
+        paymentMessage.textContent =
+          error.message || "Something went wrong. Please try again.";
+
+        payButton.disabled = false;
+        payButton.textContent = "Continue to Payment";
+      }
+    });
 
     loadListeners();
   </script>
 
 </body>
 </html>
+
+
