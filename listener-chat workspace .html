@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatlyfriend | Listener Workspace</title>
+
+<style>
+:root {
+  --royal: #173B75;
+  --deep: #102B55;
+  --blue: #28558E;
+  --pale: #DCEBFA;
+  --light: #C7DDF3;
+  --gold: #D5AD55;
+  --gold-light: #E9CD8D;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--pale);
+  color: var(--deep);
+}
+
+header {
+  background: var(--royal);
+  color: white;
+  padding: 20px;
+  border-bottom: 3px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+header h2 { margin: 0; }
+
+header p {
+  margin: 5px 0 0;
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  min-height: calc(100vh - 85px);
+}
+
+.sidebar {
+  background: var(--light);
+  padding: 20px;
+  border-right: 1px solid var(--gold);
+}
+
+.sidebar h3 { margin-top: 0; }
+
+.client-card {
+  background: var(--pale);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.client-card strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.client-card small {
+  color: #28558E;
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 600px;
+  background: var(--pale);
+}
+
+.chat-header {
+  background: var(--light);
+  padding: 18px;
+  border-bottom: 1px solid var(--gold);
+}
+
+.chat-header h3 { margin: 0 0 5px; }
+
+.chat-header p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--blue);
+}
+
+.messages {
+  flex: 1;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+}
+
+.message {
+  padding: 13px 16px;
+  border-radius: 14px;
+  max-width: 78%;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.client {
+  background: var(--gold-light);
+  align-self: flex-start;
+  border-bottom-left-radius: 3px;
+}
+
+.listener {
+  background: var(--royal);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 3px;
+}
+
+.time {
+  display: block;
+  font-size: 10px;
+  text-align: right;
+  margin-top: 6px;
+  opacity: .75;
+}
+
+.reply-area {
+  background: var(--royal);
+  padding: 16px;
+}
+
+.reply-row {
+  display: flex;
+  gap: 10px;
+}
+
+textarea {
+  flex: 1;
+  min-height: 48px;
+  max-height: 120px;
+  resize: none;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  outline: none;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.send {
+  background: var(--gold);
+  color: var(--deep);
+}
+
+.end {
+  background: transparent;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.note {
+  text-align: center;
+  color: var(--gold-light);
+  font-size: 11px;
+  margin: 10px 0 0;
+}
+
+@media(max-width: 700px) {
+  .workspace { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--gold); }
+  .chat-area { min-height: 65vh; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h2>Chatlyfriend</h2>
+    <p>Listener Workspace · You deserve to be heard.</p>
+  </div>
+  <button class="end" onclick="alert('Login and logout security will be connected later.')">
+    Logout
+  </button>
+</header>
+
+<div class="workspace">
+
+  <aside class="sidebar">
+    <h3>Your conversations</h3>
+
+    <div class="client-card">
+      <strong>Client conversation</strong>
+      <small>Waiting for connection</small>
+    </div>
+
+    <p style="font-size:12px;color:#28558E;">
+      Assigned conversations will appear here once connected to the booking system.
+    </p>
+  </aside>
+
+  <main class="chat-area">
+
+    <div class="chat-header">
+      <h3>Client conversation</h3>
+      <p id="status">Awaiting client connection</p>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="message client">
+        Hello, I'm really having a hard time. I'm glad to be here.
+        <span class="time">Example message</span>
+      </div>
+
+      <div class="message listener">
+        Welcome to Chatlyfriend. How are you feeling today?
+        I'm happy to be your chatfriend. I'm here for you. ❤️
+        <span class="time">Example reply</span>
+      </div>
+    </div>
+
+    <div class="reply-area">
+      <div class="reply-row">
+        <textarea id="reply" placeholder="Write your reply..." maxlength="3000"></textarea>
+        <button class="send" id="sendButton">Send</button>
+      </div>
+
+      <p class="note">
+        Listen with care. Respond without judgment.
+      </p>
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+const messages = document.getElementById("messages");
+const reply = document.getElementById("reply");
+
+function sendReply() {
+  const value = reply.value.trim();
+  if (!value) return;
+
+  const bubble = document.createElement("div");
+  bubble.className = "message listener";
+  bubble.appendChild(document.createTextNode(value));
+
+  const time = document.createElement("span");
+  time.className = "time";
+  time.textContent = new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+  bubble.appendChild(time);
+  messages.appendChild(bubble);
+
+  reply.value = "";
+  messages.scrollTop = messages.scrollHeight;
+  reply.focus();
+}
+
+document.getElementById("sendButton").addEventListener("click", sendReply);
+
+reply.addEventListener("keydown", function(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendReply();
+  }
+});
+</script>
+
+</body>
+</html>
