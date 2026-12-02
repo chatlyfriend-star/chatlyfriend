@@ -78,6 +78,26 @@ nav a{
     font-weight:600;
 }
 nav a:hover{color:#A77D2C}
+
+/* ADMIN-ONLY NAVIGATION */
+.admin-only-link{
+    display:none;
+    background:var(--royal);
+    color:var(--gold-light)!important;
+    border:1px solid var(--gold);
+    border-radius:20px;
+    padding:6px 13px;
+    font-size:12px!important;
+    margin-left:18px!important;
+}
+.admin-only-link:not([hidden]){
+    display:inline-block;
+}
+.admin-only-link:hover{
+    background:var(--deep);
+    color:var(--gold-light)!important;
+}
+
 .signature{
     position:absolute;
     right:3%;
@@ -364,13 +384,16 @@ footer .email{color:var(--gold-light)}
     }
     .brand{justify-content:center}
     .logo{font-size:23px}
-    nav div:last-child{
+    nav div:last-of-type{
         display:flex;
         justify-content:center;
         flex-wrap:wrap;
         gap:10px;
     }
     nav a{margin:0;font-size:12px}
+    .admin-only-link{
+        margin-left:0!important;
+    }
     .signature{right:12px;top:10px;font-size:23px}
     .hero{min-height:540px;padding:70px 22px}
     .hero p{font-size:16px}
@@ -403,6 +426,14 @@ footer .email{color:var(--gold-light)}
         <a href="#experience">Topics</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#privacy">Privacy</a>
+
+        <!-- Only shown to an authenticated administrator -->
+        <a href="admin.html"
+           id="adminDashboardLink"
+           class="admin-only-link"
+           hidden>
+           Admin Access
+        </a>
     </div>
 
     <div class="signature" aria-label="RWM signature">Rwm</div>
@@ -575,6 +606,63 @@ const chatlySupabase = window.supabase.createClient(
     SUPABASE_PUBLISHABLE_KEY
 );
 
+/* =================================
+   ADMIN-ONLY HOMEPAGE ACCESS
+================================= */
+
+const adminDashboardLink =
+    document.getElementById("adminDashboardLink");
+
+async function checkHomepageAdminAccess() {
+    // Keep the link hidden unless verification succeeds
+    adminDashboardLink.hidden = true;
+
+    try {
+        const { data: sessionData, error: sessionError } =
+            await chatlySupabase.auth.getSession();
+
+        if (
+            sessionError ||
+            !sessionData ||
+            !sessionData.session
+        ) {
+            return;
+        }
+
+        const { data: isAdmin, error: adminError } =
+            await chatlySupabase.rpc("is_admin");
+
+        if (!adminError && isAdmin === true) {
+            adminDashboardLink.hidden = false;
+        }
+
+    } catch (error) {
+        console.error("Admin access verification failed:", error);
+        adminDashboardLink.hidden = true;
+    }
+}
+
+// Check administrator status when the homepage loads
+checkHomepageAdminAccess();
+
+// Monitor authentication changes
+chatlySupabase.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_OUT") {
+        adminDashboardLink.hidden = true;
+    }
+
+    if (
+        event === "SIGNED_IN" ||
+        event === "TOKEN_REFRESHED"
+    ) {
+        setTimeout(checkHomepageAdminAccess, 0);
+    }
+});
+
+/* =================================
+   ENQUIRY FORM
+================================= */
+
 const queryForm = document.getElementById("queryForm");
 const queryMessage = document.getElementById("queryMessage");
 const queryButton = document.getElementById("queryButton");
@@ -625,4 +713,3 @@ queryForm.addEventListener("submit", async function(event) {
 
 </body>
 </html>
-
