@@ -1,899 +1,293 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chatlyfriend | Administrator Dashboard</title>
-
 <style>
-:root {
-  --navy: #19243b;
-  --purple: #7655a6;
-  --pink: #e9a9c5;
-  --background: #f6f4f9;
-  --white: #ffffff;
-  --muted: #777b89;
-  --green: #27865e;
-  --red: #bd5353;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--background);
-  color: var(--navy);
-}
-
-header {
-  background: var(--navy);
-  color: white;
-  padding: 25px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-header h1 { margin: 0; font-size: 23px; }
-header p { margin: 6px 0 0; color: #d6d6e2; }
-
-main {
-  max-width: 1250px;
-  margin: auto;
-  padding: 28px 18px;
-}
-
-h2 { font-size: 19px; margin-top: 0; }
-h3 { font-size: 16px; }
-
-.section { margin-bottom: 30px; }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
-}
-
-.card, .panel {
-  background: var(--white);
-  padding: 22px;
-  border-radius: 13px;
-  box-shadow: 0 3px 15px rgba(30,30,60,.05);
-}
-
-.stat-number {
-  font-size: 30px;
-  font-weight: bold;
-  margin: 12px 0 5px;
-  color: var(--purple);
-}
-
-.muted { color: var(--muted); font-size: 13px; }
-
-.panel { margin-bottom: 20px; }
-
-button {
-  border: 0;
-  padding: 11px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  background: var(--purple);
-  color: white;
-  font-weight: 600;
-  margin: 4px 3px 4px 0;
-}
-
-button:hover { opacity: .88; }
-
-button.secondary { background: #e9e5f0; color: var(--navy); }
-button.danger { background: var(--red); }
-button.success { background: var(--green); }
-
-input, select {
-  padding: 12px;
-  border: 1px solid #dedbe5;
-  border-radius: 8px;
-  margin: 5px 5px 5px 0;
-  max-width: 100%;
-}
-
-input { min-width: 180px; }
-
-.form-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-  margin: 12px 0;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 620px;
-}
-
-th, td {
-  text-align: left;
-  padding: 13px 10px;
-  border-bottom: 1px solid #eeeaf2;
-  font-size: 13px;
-}
-
-th { color: var(--muted); }
-
-.table-wrap { overflow-x: auto; }
-
-.status {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 12px;
-  background: #e6f4ec;
-  color: var(--green);
-}
-
-.status.offline {
-  background: #f8e9e9;
-  color: var(--red);
-}
-
-.status.busy {
-  background: #fff1dc;
-  color: #a66a18;
-}
-
-.notice {
-  background: #f3eef9;
-  padding: 14px;
-  border-radius: 9px;
-  color: #5e477c;
-  font-size: 13px;
-  margin-top: 12px;
-}
-
-.empty {
-  color: var(--muted);
-  padding: 15px 0;
-  font-size: 14px;
-}
-
-.enquiry-message {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-width: 650px;
-  line-height: 1.5;
-}
-
-.chat-link {
-  display: inline-block;
-  text-decoration: none;
-  padding: 11px 16px;
-  border-radius: 8px;
-  background: var(--purple);
-  color: white;
-  font-weight: 600;
-  margin: 4px 5px 4px 0;
-}
-
-.chat-link.secondary-link {
-  background: #e9e5f0;
-  color: var(--navy);
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-@media(max-width:600px) {
-  header { padding: 20px; }
-  main { padding: 18px 12px; }
-  .card, .panel { padding: 16px; }
-  input { width: 100%; }
-}
+:root{--royal:#173B75;--deep:#102B55;--blue:#28558E;--pale:#DCEBFA;--light:#C7DDF3;--gold:#D5AD55;--gold-light:#E9CD8D;--muted:#536987;--red:#a33d45;--green:#24734f}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--pale);color:var(--deep)}
+header{background:var(--royal);color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
+header h1{margin:0;font-size:23px}header p{margin:6px 0 0;color:var(--gold-light)}
+main{max-width:1400px;margin:auto;padding:24px 18px}.section{margin-bottom:22px}
+.panel,.card,#loginPanel{background:var(--light);border:1px solid #b5cce5;border-radius:13px;padding:20px}
+.panel{margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat-label{font-size:13px;color:var(--muted)}.stat-number{font-size:29px;font-weight:bold;color:var(--royal);margin-top:10px}
+h2{font-size:19px;margin:0 0 14px}h3{font-size:16px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+button,.link{border:0;border-radius:8px;padding:11px 15px;background:var(--royal);color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;margin:3px}
+button.secondary,.link.secondary{background:#e5eef8;color:var(--deep);border:1px solid #9eb9d8}
+button.danger{background:var(--red)}button.gold{background:var(--gold);color:var(--deep)}
+button:disabled{opacity:.55;cursor:not-allowed}
+input,select{padding:11px;border:1px solid #9eb9d8;border-radius:8px;background:#edf5fd;color:var(--deep);font:inherit;max-width:100%}
+.form-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #abc3df;font-size:13px;vertical-align:top}th{color:var(--muted)}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#d8eee1;color:var(--green);font-size:12px}.status.offline{background:#f4dede;color:var(--red)}.status.pending{background:#f8ebcf;color:#805c16}
+.notice{padding:12px;background:#e9f2fc;border-left:3px solid var(--gold);border-radius:7px;font-size:13px;color:var(--deep)}
+#loginPanel{max-width:430px;margin:55px auto;padding:26px}#loginPanel input{display:block;width:100%;margin:10px 0}
+#loginMessage,#pageMessage{font-size:13px;white-space:pre-wrap;line-height:1.5}
+.enquiry{white-space:pre-wrap;overflow-wrap:anywhere;max-width:700px;line-height:1.5}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:600px){main{padding:16px 10px}.panel,.card{padding:15px}header{padding:18px}input,select{width:100%}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div>
-    <h1>Chatlyfriend</h1>
-    <p>Administrator Control Centre</p>
-  </div>
-  <div>Platform Management</div>
+  <div><h1>Chatlyfriend</h1><p>Administrator Control Centre</p></div>
+  <button id="signOutButton" class="secondary" hidden>Sign out</button>
 </header>
 
-<section id="loginPanel" style="max-width:420px;margin:50px auto;padding:25px;background:white;border-radius:12px;">
-  <h2>Administrator Login</h2>
-  <p>Sign in to manage Chatlyfriend.</p>
-
-  <form id="adminLoginForm">
-    <input id="adminEmail" type="email" placeholder="Administrator email" required style="width:100%;padding:12px;margin:8px 0;">
-    <input id="adminPassword" type="password" placeholder="Password" required style="width:100%;padding:12px;margin:8px 0;">
-    <button type="submit">Sign In</button>
-    <p id="loginMessage" aria-live="polite"></p>
+<section id="loginPanel">
+  <h2>Administrator sign in</h2>
+  <p class="muted">Sign in using your authorised administrator account.</p>
+  <form id="loginForm">
+    <input id="adminEmail" type="email" placeholder="Administrator email" autocomplete="username" required>
+    <input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
   </form>
+  <p id="loginMessage" aria-live="polite"></p>
 </section>
 
 <main id="dashboard" hidden>
-
-<section class="section">
-  <h2>Platform Overview</h2>
-  <div class="stats">
-    <div class="card">
-      <div class="muted">Total Listeners</div>
-      <div class="stat-number" id="totalListeners">0</div>
+  <section class="section">
+    <h2>Live platform overview</h2>
+    <div class="stats">
+      <div class="card"><div class="stat-label">Total listeners</div><div class="stat-number" id="totalListeners">—</div></div>
+      <div class="card"><div class="stat-label">Available listeners</div><div class="stat-number" id="availableListeners">—</div></div>
+      <div class="card"><div class="stat-label">Active paid sessions</div><div class="stat-number" id="activeSessions">—</div></div>
+      <div class="card"><div class="stat-label">Completed sessions</div><div class="stat-number" id="completedSessions">—</div></div>
+      <div class="card"><div class="stat-label">Registered clients</div><div class="stat-number" id="totalClients">—</div></div>
     </div>
-    <div class="card">
-      <div class="muted">Available Listeners</div>
-      <div class="stat-number" id="availableListeners">0</div>
+  </section>
+
+  <section class="panel section">
+    <h2>Administrator controls</h2>
+    <div class="notice">Client capacity: UNLIMITED. Clients enter the platform through the paid booking process. Session and listener records below are loaded from the live database.</div>
+    <p id="pageMessage" aria-live="polite"></p>
+    <button id="refreshAll" class="secondary" type="button">Refresh live records</button>
+    <a class="link" href="chat.html" target="_blank" rel="noopener">Open client chat</a>
+    <a class="link secondary" href="listener-chatworkspace.html" target="_blank" rel="noopener">Open listener workspace</a>
+  </section>
+
+  <section class="panel section">
+    <h2>Allocation settings</h2>
+    <p class="muted">Choose how new paid sessions are assigned. Automatic allocation selects the least-busy available listener. Priority allocation favours listeners marked as priority.</p>
+    <div class="form-row">
+      <select id="allocationMethod">
+        <option value="automatic">Automatic — least busy</option>
+        <option value="manual">Manual — administrator reassignment</option>
+        <option value="priority">Priority listeners first</option>
+      </select>
+      <button id="saveSettings" class="gold" type="button">Save allocation setting</button>
     </div>
-    <div class="card">
-      <div class="muted">Active Sessions</div>
-      <div class="stat-number" id="activeSessions">0</div>
-    </div>
-    <div class="card">
-      <div class="muted">Completed Sessions</div>
-      <div class="stat-number" id="completedSessions">0</div>
-    </div>
-    <div class="card">
-      <div class="muted">Total Clients</div>
-      <div class="stat-number" id="totalClients">0</div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section panel">
-  <h2>Administrator Control</h2>
-  <p class="muted">Manage listeners, client allocation and platform activity.</p>
-  <div class="notice">
-    Client capacity: UNLIMITED. There is no fixed client limit per listener or across the platform.
-  </div>
-</section>
+  <section class="panel section">
+    <h2>Listener management</h2>
+    <p class="muted">Adding a listener sends an account invitation. New listeners are created inactive and must be activated after they accept their invitation.</p>
+    <form id="addListenerForm" class="form-row">
+      <input id="listenerName" placeholder="Listener full name" required>
+      <input id="listenerEmail" type="email" placeholder="Listener email address" required>
+      <button type="submit">Invite listener</button>
+    </form>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Listener</th><th>Email</th><th>Status</th><th>Priority</th><th>Completed</th><th>Actions</th></tr></thead>
+      <tbody id="listenerTable"><tr><td colspan="6">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
 
-<!-- CHAT MANAGEMENT -->
-<section class="section panel">
-  <h2>Chat Management</h2>
-  <p class="muted">Open the conversation workspaces.</p>
+  <section class="panel section">
+    <h2>Paid client sessions</h2>
+    <p class="muted">This list reflects actual session records. Reassign or complete an active session from here.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Client</th><th>Assigned listener</th><th>Payment</th><th>Session</th><th>Ends</th><th>Actions</th></tr></thead>
+      <tbody id="sessionTable"><tr><td colspan="6">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
 
-  <div class="form-row">
-    <a class="chat-link"
-       href="chat.html"
-       target="_blank"
-       rel="noopener">
-      Open Client Chat
-    </a>
+  <section class="panel section">
+    <h2>Payments</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Reference</th><th>Amount</th><th>Currency</th><th>Status</th></tr></thead>
+      <tbody id="paymentTable"><tr><td colspan="5">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
 
-    <a class="chat-link secondary-link"
-       href="listener-chatworkspace.html"
-       target="_blank"
-       rel="noopener">
-      Open Listener Workspace
-    </a>
-  </div>
+  <section class="panel section">
+    <h2>Listener earnings</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Listener</th><th>Message count</th><th>Amount</th><th>Basis</th></tr></thead>
+      <tbody id="earningsTable"><tr><td colspan="5">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
 
-  <p class="muted">
-    These links open the existing chat pages in a new tab.
-  </p>
-
-  <button type="button" class="danger" id="adminSignOut">
-    Sign Out
-  </button>
-</section>
-<!-- END CHAT MANAGEMENT -->
-
-<section class="section panel">
-  <h2>Client Allocation Methods</h2>
-
-  <label for="allocationMethod">Allocation method</label>
-  <div class="form-row">
-    <select id="allocationMethod">
-      <option value="automatic">Automatic rotation – least busy listener</option>
-      <option value="manual">Manual allocation by administrator</option>
-      <option value="priority">Priority listener allocation</option>
-    </select>
-    <button type="button" onclick="saveSettings()">Save Allocation Settings</button>
-  </div>
-
-  <p class="muted">
-    Automatic rotation assigns each new client to an available listener
-    with the fewest active clients. Workloads are balanced without imposing
-    a maximum client capacity.
-  </p>
-</section>
-
-<section class="section panel">
-  <h2>Listener Management</h2>
-
-  <div class="form-row">
-    <input id="listenerName" placeholder="Listener name">
-    <input id="listenerEmail" type="email" placeholder="Listener email">
-    <button type="button" onclick="addListener()">Add Listener</button>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Listener</th>
-          <th>Email</th>
-          <th>Availability</th>
-          <th>Active Clients</th>
-          <th>Completed</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="listenerTable"></tbody>
-    </table>
-  </div>
-</section>
-
-<section class="section panel">
-  <h2>Client Management</h2>
-
-  <div class="form-row">
-    <input id="clientName" placeholder="Client name or reference">
-    <select id="manualListener">
-      <option value="">Select listener</option>
-    </select>
-    <button type="button" onclick="addClient()">Allocate New Client</button>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Client</th>
-          <th>Assigned Listener</th>
-          <th>Session Status</th>
-          <th>Allocation</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="clientTable"></tbody>
-    </table>
-  </div>
-</section>
-
-<section class="section panel">
-  <h2>Client Enquiries</h2>
-  <p class="muted">
-    Messages sent through the Chatlyfriend homepage enquiry form.
-  </p>
-
-  <button type="button" class="secondary" id="refreshEnquiriesButton">
-    Refresh Enquiries
-  </button>
-
-  <p id="enquiryMessage" class="muted" aria-live="polite">
-    Enquiries will appear here after loading.
-  </p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Date Received</th>
-          <th>Message</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody id="enquiryTable">
-        <tr>
-          <td colspan="3" class="empty">Enquiries have not been loaded yet.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="section panel">
-  <h2>Platform Activity</h2>
-  <p class="muted" id="activitySummary">No activity recorded yet.</p>
-  <button type="button" class="secondary" onclick="refreshDashboard()">Refresh Dashboard</button>
-</section>
-
+  <section class="panel section">
+    <h2>Client enquiries</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date received</th><th>Message</th><th>Status</th></tr></thead>
+      <tbody id="enquiryTable"><tr><td colspan="3">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
 </main>
-
-<footer>
-  Chatlyfriend Administrator Dashboard
-</footer>
-
-<script>
-const STORAGE_KEY = "chatlyfriend_admin_v2";
-
-let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-  listeners: [],
-  clients: [],
-  completed: 0,
-  allocationMethod: "automatic"
-};
-
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
-
-function safe(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-function activeClients(listenerId) {
-  return data.clients.filter(c =>
-    c.listenerId === listenerId && c.status === "Active"
-  ).length;
-}
-
-function availableListeners() {
-  return data.listeners.filter(l => l.available);
-}
-
-function leastBusyListener() {
-  const available = availableListeners();
-  if (!available.length) return null;
-
-  return available.reduce((best, current) =>
-    activeClients(current.id) < activeClients(best.id)
-      ? current : best
-  );
-}
-
-function allocateClient(client, method, selectedId) {
-  let listener = null;
-
-  if (method === "manual") {
-    listener = data.listeners.find(l =>
-      l.id === selectedId && l.available
-    );
-  } else if (method === "priority") {
-    const priorityListeners = availableListeners().filter(l => l.priority);
-    const pool = priorityListeners.length
-      ? priorityListeners
-      : availableListeners();
-
-    listener = pool.reduce((best, current) =>
-      !best || activeClients(current.id) < activeClients(best.id)
-        ? current : best
-    , null);
-  } else {
-    listener = leastBusyListener();
-  }
-
-  if (!listener) {
-    alert("No available listeners at the moment. Please add or activate a listener.");
-    return false;
-  }
-
-  client.listenerId = listener.id;
-  client.allocation = method;
-  client.status = "Active";
-  client.createdAt = new Date().toISOString();
-
-  return true;
-}
-
-async function addListener() {
-  const name = document.getElementById("listenerName").value.trim();
-  const email = document.getElementById("listenerEmail").value.trim();
-
-  if (!name) {
-    alert("Please enter the listener's name.");
-    return;
-  }
-
-  const id = crypto.randomUUID();
-
-  const { error } = await supabaseClient
-    .from("listeners")
-    .insert({
-      id,
-      name,
-      email: email || null,
-      status: "available",
-      priority: false,
-      completed: 0
-    });
-
-  if (error) {
-    alert("Could not save listener: " + error.message);
-    return;
-  }
-
-  data.listeners.push({
-    id,
-    name,
-    email,
-    available: true,
-    priority: false,
-    completed: 0
-  });
-
-  document.getElementById("listenerName").value = "";
-  document.getElementById("listenerEmail").value = "";
-
-  saveData();
-  refreshDashboard();
-
-  alert("Listener saved successfully.");
-}
-
-function addClient() {
-  const name = document.getElementById("clientName").value.trim();
-  const selectedId = document.getElementById("manualListener").value;
-
-  if (!name) {
-    alert("Please enter a client name or reference.");
-    return;
-  }
-
-  const method = data.allocationMethod;
-  const client = {
-    id: crypto.randomUUID(),
-    name,
-    listenerId: null,
-    status: "Active",
-    allocation: method
-  };
-
-  if (!allocateClient(client, method, selectedId)) return;
-
-  data.clients.push(client);
-  document.getElementById("clientName").value = "";
-
-  saveData();
-  refreshDashboard();
-}
-
-function toggleListener(id) {
-  const listener = data.listeners.find(l => l.id === id);
-  if (!listener) return;
-
-  listener.available = !listener.available;
-
-  saveData();
-  refreshDashboard();
-}
-
-function togglePriority(id) {
-  const listener = data.listeners.find(l => l.id === id);
-  if (!listener) return;
-
-  listener.priority = !listener.priority;
-
-  saveData();
-  refreshDashboard();
-}
-
-function renameListener(id) {
-  const listener = data.listeners.find(l => l.id === id);
-  if (!listener) return;
-
-  const name = prompt("Enter the new listener name:", listener.name);
-  if (name && name.trim()) listener.name = name.trim();
-
-  const email = prompt("Enter the listener email:", listener.email);
-  if (email !== null) listener.email = email.trim();
-
-  saveData();
-  refreshDashboard();
-}
-
-function removeListener(id) {
-  const hasClients = data.clients.some(c =>
-    c.listenerId === id && c.status === "Active"
-  );
-
-  if (hasClients) {
-    alert("Reassign or complete this listener's active sessions before removing them.");
-    return;
-  }
-
-  if (!confirm("Remove this listener?")) return;
-
-  data.listeners = data.listeners.filter(l => l.id !== id);
-
-  saveData();
-  refreshDashboard();
-}
-
-function completeClient(id) {
-  const client = data.clients.find(c => c.id === id);
-  if (!client || client.status !== "Active") return;
-
-  client.status = "Completed";
-  data.completed++;
-
-  const listener = data.listeners.find(l => l.id === client.listenerId);
-  if (listener) listener.completed++;
-
-  saveData();
-  refreshDashboard();
-}
-
-function reassignClient(id) {
-  const client = data.clients.find(c =>
-    c.id === id && c.status === "Active"
-  );
-
-  if (!client) return;
-
-  const options = availableListeners().filter(l =>
-    l.id !== client.listenerId
-  );
-
-  if (!options.length) {
-    alert("No other available listener to receive this client.");
-    return;
-  }
-
-  const choice = prompt(
-    "Enter the number of the new listener:\n" +
-    options.map((l, i) => `${i + 1}. ${l.name}`).join("\n")
-  );
-
-  const index = Number(choice) - 1;
-  if (!Number.isInteger(index) || index < 0 || index >= options.length) return;
-
-  client.listenerId = options[index].id;
-  client.allocation = "Manual reassignment";
-
-  saveData();
-  refreshDashboard();
-}
-
-function saveSettings() {
-  data.allocationMethod = document.getElementById("allocationMethod").value;
-  saveData();
-  alert("Allocation settings saved.");
-  refreshDashboard();
-}
-
-function refreshDashboard() {
-  document.getElementById("totalListeners").textContent =
-    data.listeners.length;
-
-  document.getElementById("availableListeners").textContent =
-    availableListeners().length;
-
-  document.getElementById("activeSessions").textContent =
-    data.clients.filter(c => c.status === "Active").length;
-
-  document.getElementById("completedSessions").textContent =
-    data.completed;
-
-  document.getElementById("totalClients").textContent =
-    data.clients.length;
-
-  document.getElementById("allocationMethod").value =
-    data.allocationMethod;
-
-  const listenerTable = document.getElementById("listenerTable");
-
-  listenerTable.innerHTML = data.listeners.length
-    ? data.listeners.map(l => `
-      <tr>
-        <td>${safe(l.name)} ${l.priority ? "★" : ""}</td>
-        <td>${safe(l.email || "—")}</td>
-        <td>
-          <span class="status ${l.available ? "" : "offline"}">
-            ${l.available ? "Available" : "Unavailable"}
-          </span>
-        </td>
-        <td>${activeClients(l.id)}</td>
-        <td>${l.completed}</td>
-        <td>
-          <button class="secondary" onclick="toggleListener('${l.id}')">
-            ${l.available ? "Deactivate" : "Activate"}
-          </button>
-          <button class="secondary" onclick="togglePriority('${l.id}')">
-            ${l.priority ? "Remove Priority" : "Set Priority"}
-          </button>
-          <button class="secondary" onclick="renameListener('${l.id}')">Edit</button>
-          <button class="danger" onclick="removeListener('${l.id}')">Remove</button>
-        </td>
-      </tr>
-    `).join("")
-    : '<tr><td colspan="6" class="empty">No listeners added yet.</td></tr>';
-
-  const manualSelect = document.getElementById("manualListener");
-  const previous = manualSelect.value;
-
-  manualSelect.innerHTML =
-    '<option value="">Select listener</option>' +
-    availableListeners().map(l =>
-      `<option value="${l.id}">${safe(l.name)} (${activeClients(l.id)} active)</option>`
-    ).join("");
-
-  if (availableListeners().some(l => l.id === previous)) {
-    manualSelect.value = previous;
-  }
-
-  const clientTable = document.getElementById("clientTable");
-
-  clientTable.innerHTML = data.clients.length
-    ? data.clients.map(c => {
-      const listener = data.listeners.find(l => l.id === c.listenerId);
-      return `
-        <tr>
-          <td>${safe(c.name)}</td>
-          <td>${safe(listener ? listener.name : "Unassigned")}</td>
-          <td>${safe(c.status)}</td>
-          <td>${safe(c.allocation)}</td>
-          <td>
-            ${c.status === "Active" ? `
-              <button class="secondary" onclick="reassignClient('${c.id}')">Reassign</button>
-              <button class="success" onclick="completeClient('${c.id}')">Complete Session</button>
-            ` : "—"}
-          </td>
-        </tr>
-      `;
-    }).join("")
-    : '<tr><td colspan="5" class="empty">No clients recorded yet.</td></tr>';
-
-  document.getElementById("activitySummary").textContent =
-    `${data.listeners.length} listeners registered, ` +
-    `${availableListeners().length} available, ` +
-    `${data.clients.filter(c => c.status === "Active").length} active sessions, ` +
-    `${data.completed} completed sessions.`;
-}
-
-refreshDashboard();
-</script>
+<footer>Chatlyfriend Administrator Dashboard</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const SUPABASE_URL = "https://qjkfpgrtbpyngectvpyx.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_W7Ibe5HSUugPbl1SpyoMFw_rzoag2l8";
+"use strict";
+const SUPABASE_URL="https://qjkfpgrtbpyngectvpyx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_W7Ibe5HSUugPbl1SpyoMFw_rzoag2l8";
+const API_URL=SUPABASE_URL+"/functions/v1/chatlyfriend-api";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let accessToken="";
+let records={listeners:[],sessions:[],payments:[],earnings:[],enquiries:[],settings:null};
+const $=id=>document.getElementById(id);
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function date(value){return value?new Date(value).toLocaleString():"—";}
+function money(amount,currency){return `${Number(amount||0).toFixed(2)} ${currency||""}`.trim();}
+function statusClass(value){const v=String(value||"").toLowerCase();return ["available","active","paid","completed"].includes(v)?"status":(["pending","inactive"].includes(v)?"status pending":"status offline");}
 
-const loginPanel = document.getElementById("loginPanel");
-const dashboard = document.getElementById("dashboard");
-const loginForm = document.getElementById("adminLoginForm");
-const loginMessage = document.getElementById("loginMessage");
+async function api(action,values={}){
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+accessToken},body:JSON.stringify({action,...values})});
+  let result;try{result=await response.json();}catch{throw new Error("The API returned an unreadable response.");}
+  if(!response.ok||result.success===false)throw new Error(result.error||"The request failed.");
+  return result;
+}
+function showLogin(message=""){
+  $("dashboard").hidden=true;$("loginPanel").hidden=false;$("signOutButton").hidden=true;accessToken="";$("loginMessage").textContent=message;
+}
+async function verifyAdmin(session){
+  if(!session?.access_token){showLogin();return false;}
+  accessToken=session.access_token;
+  const {data,error}=await supabaseClient.rpc("is_admin");
+  if(error||data!==true){await supabaseClient.auth.signOut();showLogin("Administrator access denied.");return false;}
+  $("loginPanel").hidden=true;$("dashboard").hidden=false;$("signOutButton").hidden=false;
+  await refreshDashboard();return true;
+}
+async function loadAll(){
+  const [l,s,p,e,en,st]=await Promise.all([
+    api("admin_listeners"),api("admin_sessions"),api("admin_payments"),
+    api("admin_earnings"),api("admin_enquiries"),api("admin_get_settings")
+  ]);
+  records={listeners:l.listeners||[],sessions:s.sessions||[],payments:p.payments||[],earnings:e.earnings||[],enquiries:en.enquiries||[],settings:st.settings||{}};
+}
+function renderDashboard(){
+  const {listeners,sessions,payments,earnings,enquiries,settings}=records;
+  $("totalListeners").textContent=listeners.length;
+  $("availableListeners").textContent=listeners.filter(x=>x.status==="available").length;
+  $("activeSessions").textContent=sessions.filter(x=>x.status==="active"&&x.payment_status==="paid").length;
+  $("completedSessions").textContent=sessions.filter(x=>x.status==="completed").length;
+  $("totalClients").textContent=new Set(sessions.map(x=>x.client_id).filter(Boolean)).size;
+  $("allocationMethod").value=settings.allocation_method||"automatic";
 
-// Load enquiries only after administrator access is verified.
-async function loadEnquiries() {
-  const enquiryTable = document.getElementById("enquiryTable");
-  const enquiryMessage = document.getElementById("enquiryMessage");
+  $("listenerTable").innerHTML=listeners.length?listeners.map(l=>`<tr>
+    <td>${safe(l.name)}${l.priority?" ★":""}</td><td>${safe(l.email)}</td>
+    <td><span class="${statusClass(l.status)}">${safe(l.status)}</span></td>
+    <td>${l.priority?"Priority":"Standard"}</td><td>${Number(l.completed||0)}</td>
+    <td>
+      <button class="secondary" data-action="toggle-status" data-id="${safe(l.id)}" data-status="${l.status==="available"?"inactive":"available"}">${l.status==="available"?"Deactivate":"Activate"}</button>
+      <button class="secondary" data-action="priority" data-id="${safe(l.id)}" data-value="${!l.priority}">${l.priority?"Remove priority":"Set priority"}</button>
+      <button class="secondary" data-action="edit-listener" data-id="${safe(l.id)}">Edit</button>
+      <button class="danger" data-action="remove-listener" data-id="${safe(l.id)}">Remove</button>
+    </td></tr>`).join(""):'<tr><td colspan="6">No listeners have been added.</td></tr>';
 
-  enquiryMessage.textContent = "Loading enquiries...";
-  enquiryTable.innerHTML =
-    '<tr><td colspan="3" class="empty">Loading...</td></tr>';
+  const listenerById=Object.fromEntries(listeners.map(l=>[l.id,l]));
+  $("sessionTable").innerHTML=sessions.length?sessions.map(s=>{
+    const listener=listenerById[s.listener_id];
+    const client=s.client_email||s.client_id||"Client";
+    const active=s.status==="active";
+    return `<tr><td>${safe(client)}</td><td>${safe(listener?.name||"Unassigned")}</td>
+      <td><span class="${statusClass(s.payment_status)}">${safe(s.payment_status)}</span></td>
+      <td><span class="${statusClass(s.status)}">${safe(s.status)}</span></td>
+      <td>${safe(date(s.ends_at))}</td><td>${active?`<button class="secondary" data-action="reassign" data-id="${safe(s.id)}">Reassign</button><button class="danger" data-action="complete" data-id="${safe(s.id)}">Complete</button>`:"—"}</td></tr>`;
+  }).join(""):'<tr><td colspan="6">No client sessions recorded yet.</td></tr>';
 
-  const { data: enquiries, error } = await supabaseClient
-    .from("enquiries")
-    .select("id, message, status, created_at")
-    .order("created_at", { ascending: false });
+  $("paymentTable").innerHTML=payments.length?payments.map(p=>`<tr><td>${safe(date(p.created_at))}</td><td>${safe(p.provider_reference||"—")}</td><td>${safe(money(p.amount,p.currency))}</td><td>${safe(p.currency||"—")}</td><td><span class="${statusClass(p.status)}">${safe(p.status)}</span></td></tr>`).join(""):'<tr><td colspan="5">No payments recorded yet.</td></tr>';
 
-  if (error) {
-    enquiryMessage.textContent = "Could not load enquiries: " + error.message;
-    enquiryTable.innerHTML =
-      '<tr><td colspan="3" class="empty">Unable to load enquiries.</td></tr>';
-    return;
-  }
+  $("earningsTable").innerHTML=earnings.length?earnings.map(x=>`<tr><td>${safe(date(x.created_at))}</td><td>${safe(listenerById[x.listener_id]?.name||x.listener_id||"—")}</td><td>${Number(x.message_count||0)}</td><td>${safe(money(x.amount,x.currency))}</td><td>${safe(x.basis||"—")}</td></tr>`).join(""):'<tr><td colspan="5">No earnings recorded yet.</td></tr>';
 
-  if (!enquiries || enquiries.length === 0) {
-    enquiryMessage.textContent = "No enquiries have been received yet.";
-    enquiryTable.innerHTML =
-      '<tr><td colspan="3" class="empty">No enquiries received yet.</td></tr>';
-    return;
-  }
-
-  enquiryMessage.textContent =
-    `${enquiries.length} enquiry/enquiries received.`;
-
-  enquiryTable.innerHTML = enquiries.map(enquiry => {
-    const receivedDate = enquiry.created_at
-      ? new Date(enquiry.created_at).toLocaleString()
-      : "Date unavailable";
-
-    return `
-      <tr>
-        <td>${safe(receivedDate)}</td>
-        <td class="enquiry-message">${safe(enquiry.message)}</td>
-        <td>
-          <span class="status">${safe(enquiry.status || "new")}</span>
-        </td>
-      </tr>
-    `;
-  }).join("");
+  $("enquiryTable").innerHTML=enquiries.length?enquiries.map(x=>`<tr><td>${safe(date(x.created_at))}</td><td class="enquiry">${safe(x.message)}</td><td><span class="${statusClass(x.status)}">${safe(x.status||"new")}</span></td></tr>`).join(""):'<tr><td colspan="3">No enquiries received yet.</td></tr>';
+}
+async function refreshDashboard(){
+  $("pageMessage").textContent="Loading live records from Chatlyfriend…";
+  try{await loadAll();renderDashboard();$("pageMessage").textContent="Live records refreshed.";}
+  catch(error){$("pageMessage").textContent="Could not load dashboard: "+error.message;}
 }
 
-document
-  .getElementById("refreshEnquiriesButton")
-  .addEventListener("click", loadEnquiries);
-
-// Verify the current Supabase session and administrator permission.
-async function checkAdminAccess() {
-  const { data: sessionData, error: sessionError } =
-    await supabaseClient.auth.getSession();
-
-  if (sessionError) {
-    loginMessage.textContent = sessionError.message;
-    loginPanel.hidden = false;
-    dashboard.hidden = true;
-    return;
-  }
-
-  if (!sessionData.session) {
-    loginPanel.hidden = false;
-    dashboard.hidden = true;
-    return;
-  }
-
-  const { data: isAdmin, error } =
-    await supabaseClient.rpc("is_admin");
-
-  if (error || isAdmin !== true) {
-    await supabaseClient.auth.signOut();
-    loginPanel.hidden = false;
-    dashboard.hidden = true;
-    loginMessage.textContent = "Administrator access denied.";
-    return;
-  }
-
-  loginPanel.hidden = true;
-  dashboard.hidden = false;
-
-  await loadEnquiries();
-}
-
-// Administrator login.
-loginForm.addEventListener("submit", async function(event) {
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();$("loginMessage").textContent="Signing in…";
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+  if(error){$("loginMessage").textContent="Sign in failed: "+error.message;return;}
+  await verifyAdmin(data.session);
+});
+$("signOutButton").addEventListener("click",async()=>{
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){$("pageMessage").textContent="Sign out failed: "+error.message;return;}
+  showLogin("You have signed out.");
+});
+$("refreshAll").addEventListener("click",refreshDashboard);
+$("saveSettings").addEventListener("click",async()=>{
+  $("pageMessage").textContent="Saving allocation setting…";
+  try{await api("admin_save_settings",{allocation_method:$("allocationMethod").value});await refreshDashboard();$("pageMessage").textContent="Allocation setting saved.";}
+  catch(error){$("pageMessage").textContent="Could not save setting: "+error.message;}
+});
+$("addListenerForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  loginMessage.textContent = "Signing in...";
-
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    loginMessage.textContent = "Login failed: " + error.message;
-    return;
-  }
-
-  await checkAdminAccess();
+  const name=$("listenerName").value.trim(),email=$("listenerEmail").value.trim();
+  $("pageMessage").textContent="Creating listener account and sending invitation…";
+  try{
+    const result=await api("admin_add_listener",{name,email});
+    $("listenerName").value="";$("listenerEmail").value="";
+    await refreshDashboard();
+    $("pageMessage").textContent="Listener record created. An invitation was requested for "+email+". The new listener is inactive until activated.";
+  }catch(error){$("pageMessage").textContent="Could not add listener: "+error.message;}
+});
+$("listenerTable").addEventListener("click",async event=>{
+  const button=event.target.closest("button[data-action]");if(!button)return;
+  const id=button.dataset.id,action=button.dataset.action;
+  try{
+    if(action==="toggle-status")await api("admin_listener_status",{listener_id:id,status:button.dataset.status});
+    if(action==="priority")await api("admin_set_priority",{listener_id:id,priority:button.dataset.value==="true"});
+    if(action==="edit-listener"){
+      const item=records.listeners.find(x=>x.id===id);if(!item)return;
+      const name=prompt("Listener name:",item.name);if(name===null)return;
+      const email=prompt("Listener email:",item.email);if(email===null)return;
+      await api("admin_edit_listener",{listener_id:id,name:name.trim(),email:email.trim()});
+    }
+    if(action==="remove-listener"){
+      if(!confirm("Remove this listener and their sign-in account? This is blocked if they have active sessions."))return;
+      await api("admin_remove_listener",{listener_id:id});
+    }
+    await refreshDashboard();
+  }catch(error){$("pageMessage").textContent="Listener update failed: "+error.message;}
+});
+$("sessionTable").addEventListener("click",async event=>{
+  const button=event.target.closest("button[data-action]");if(!button)return;
+  const id=button.dataset.id,action=button.dataset.action;
+  try{
+    if(action==="complete"){
+      if(!confirm("Mark this active session as completed?"))return;
+      await api("admin_complete_session",{session_id:id});
+    }
+    if(action==="reassign"){
+      const options=records.listeners.filter(x=>x.status==="available");
+      if(!options.length){$("pageMessage").textContent="There are no available listeners to reassign this session to.";return;}
+      const choice=prompt("Enter the number for the new listener:\n"+options.map((x,i)=>`${i+1}. ${x.name}`).join("\n"));
+      if(choice===null)return;
+      const index=Number(choice)-1;if(!Number.isInteger(index)||index<0||index>=options.length){$("pageMessage").textContent="No valid listener was selected.";return;}
+      await api("admin_reassign_session",{session_id:id,listener_id:options[index].id});
+    }
+    await refreshDashboard();
+  }catch(error){$("pageMessage").textContent="Session update failed: "+error.message;}
 });
 
-// Administrator sign out.
-document.getElementById("adminSignOut").addEventListener("click", async function() {
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    alert("Sign out failed: " + error.message);
-    return;
-  }
-
-  dashboard.hidden = true;
-  loginPanel.hidden = false;
-  loginMessage.textContent = "You have signed out.";
+(async()=>{
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error){showLogin(error.message);return;}
+  if(data.session)await verifyAdmin(data.session);else showLogin();
+})();
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  if(session?.access_token&&$("dashboard").hidden===false)accessToken=session.access_token;
 });
-
-// Check existing session when the page opens.
-checkAdminAccess();
 </script>
-
 </body>
 </html>
