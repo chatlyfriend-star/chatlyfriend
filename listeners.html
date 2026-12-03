@@ -187,6 +187,7 @@
           type="email"
           id="clientEmail"
           placeholder="Enter your email"
+          autocomplete="email"
           required
         >
 
@@ -200,7 +201,7 @@
           Continue to Payment
         </button>
 
-        <p id="paymentMessage" role="status"></p>
+        <p id="paymentMessage" role="status" aria-live="polite"></p>
       </form>
     </section>
 
@@ -212,17 +213,18 @@
   </footer>
 
   <script>
-    const SUPABASE_URL = "https://qjkfpgrtbpyngectvpyx.supabase.co";
+    const SUPABASE_URL =
+      "https://qjkfpgrtbpyngectvpyx.supabase.co";
 
-    const SUPABASE_ANON_KEY =
+    const SUPABASE_PUBLIC_KEY =
       "sb_publishable_W7Ibe5HSUugPbl1SpyoMFw_rzoag2l8";
 
     const API_URL =
-      "https://qjkfpgrtbpyngectvpyx.supabase.co/functions/v1/chatlyfriend-api";
+      `${SUPABASE_URL}/functions/v1/chatlyfriend-api`;
 
     const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
-      SUPABASE_ANON_KEY
+      SUPABASE_PUBLIC_KEY
     );
 
     const container = document.getElementById("listenerList");
@@ -241,7 +243,8 @@
         const { data, error } = await supabaseClient
           .from("listeners")
           .select("id, name, status")
-          .eq("status", "available");
+          .eq("status", "available")
+          .order("name");
 
         if (error) throw error;
 
@@ -255,7 +258,7 @@
           return;
         }
 
-        container.innerHTML = "";
+        container.replaceChildren();
 
         data.forEach(listener => {
           const card = document.createElement("div");
@@ -310,22 +313,29 @@
       event.preventDefault();
 
       if (!selectedListenerId) {
-        paymentMessage.textContent = "Please select a listener first.";
+        paymentMessage.textContent =
+          "Please select a listener first.";
         return;
       }
 
-      const email = document.getElementById("clientEmail").value.trim();
-      const currency = document.getElementById("currency").value;
+      const email =
+        document.getElementById("clientEmail").value.trim();
+
+      const currency =
+        document.getElementById("currency").value;
 
       payButton.disabled = true;
       payButton.textContent = "Connecting to Paystack...";
-      paymentMessage.textContent = "Please wait. Preparing your payment.";
+      paymentMessage.textContent =
+        "Please wait. Preparing your payment.";
 
       try {
         const response = await fetch(API_URL, {
           method: "POST",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLIC_KEY,
+            "Authorization": `Bearer ${SUPABASE_PUBLIC_KEY}`
           },
           body: JSON.stringify({
             action: "initialize",
@@ -335,21 +345,34 @@
           })
         });
 
-        const result = await response.json();
+        let result;
+
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error(
+            "The server returned an unreadable response. Please try again."
+          );
+        }
 
         if (!response.ok || !result.success) {
           throw new Error(
-            result.error || result.message || "Payment could not be started."
+            result.error ||
+            result.message ||
+            "Payment could not be started."
           );
         }
 
         if (!result.authorization_url) {
-          throw new Error("Paystack did not return a payment link.");
+          throw new Error(
+            "The payment service did not return a payment link."
+          );
         }
 
-        paymentMessage.textContent = "Taking you to secure payment...";
+        paymentMessage.textContent =
+          "Taking you to secure payment...";
 
-        window.location.href = result.authorization_url;
+        window.location.assign(result.authorization_url);
 
       } catch (error) {
         console.error("Payment initialization error:", error);
@@ -367,3 +390,4 @@
 
 </body>
 </html>
+
