@@ -374,7 +374,21 @@ footer{
 footer strong{color:var(--gold-light);font-size:21px}
 footer p{margin:8px}
 footer .email{color:var(--gold-light)}
+footer .footer-admin-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    color: var(--gold-light);
+    text-decoration: none;
+    font-weight: 600;
+}
 
+footer .footer-admin-link:hover {
+    background: var(--royal);
+    color: var(--gold-light);
+}
 @media(max-width:700px){
     nav{
         flex-direction:column;
@@ -589,11 +603,16 @@ footer .email{color:var(--gold-light)}
 </section>
 
 <footer>
+    <footer>
     <p><strong>Chatlyfriend</strong></p>
     <p>You deserve to be heard.</p>
     <p>A private human connection and listening platform.</p>
     <p class="email">chatlyfriend@gmail.com</p>
     <p>© 2026 Chatlyfriend. All rights reserved.</p>
+    <p>
+        <a href="admin.html" class="footer-admin-link">Admin Access</a>
+    </p>
+</footer>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
