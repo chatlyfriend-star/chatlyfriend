@@ -1,298 +1,322 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chatlyfriend | Listener Workspace</title>
-
 <style>
-:root {
-  --royal: #173B75;
-  --deep: #102B55;
-  --blue: #28558E;
-  --pale: #DCEBFA;
-  --light: #C7DDF3;
-  --gold: #D5AD55;
-  --gold-light: #E9CD8D;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--pale);
-  color: var(--deep);
-}
-
-header {
-  background: var(--royal);
-  color: white;
-  padding: 20px;
-  border-bottom: 3px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-header h2 { margin: 0; }
-
-header p {
-  margin: 5px 0 0;
-  color: var(--gold-light);
-  font-size: 13px;
-}
-
-.workspace {
-  display: grid;
-  grid-template-columns: 290px 1fr;
-  min-height: calc(100vh - 85px);
-}
-
-.sidebar {
-  background: var(--light);
-  padding: 20px;
-  border-right: 1px solid var(--gold);
-}
-
-.sidebar h3 { margin-top: 0; }
-
-.client-card {
-  background: var(--pale);
-  border: 1px solid var(--gold);
-  border-radius: 12px;
-  padding: 15px;
-  margin-bottom: 12px;
-}
-
-.client-card strong {
-  display: block;
-  margin-bottom: 7px;
-}
-
-.client-card small {
-  color: #28558E;
-}
-
-.chat-area {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 600px;
-  background: var(--pale);
-}
-
-.chat-header {
-  background: var(--light);
-  padding: 18px;
-  border-bottom: 1px solid var(--gold);
-}
-
-.chat-header h3 { margin: 0 0 5px; }
-
-.chat-header p {
-  margin: 0;
-  font-size: 12px;
-  color: var(--blue);
-}
-
-.messages {
-  flex: 1;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  overflow-y: auto;
-}
-
-.message {
-  padding: 13px 16px;
-  border-radius: 14px;
-  max-width: 78%;
-  font-size: 14px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.client {
-  background: var(--gold-light);
-  align-self: flex-start;
-  border-bottom-left-radius: 3px;
-}
-
-.listener {
-  background: var(--royal);
-  color: white;
-  align-self: flex-end;
-  border-bottom-right-radius: 3px;
-}
-
-.time {
-  display: block;
-  font-size: 10px;
-  text-align: right;
-  margin-top: 6px;
-  opacity: .75;
-}
-
-.reply-area {
-  background: var(--royal);
-  padding: 16px;
-}
-
-.reply-row {
-  display: flex;
-  gap: 10px;
-}
-
-textarea {
-  flex: 1;
-  min-height: 48px;
-  max-height: 120px;
-  resize: none;
-  padding: 13px;
-  border: none;
-  border-radius: 10px;
-  font: inherit;
-  outline: none;
-}
-
-button {
-  border: none;
-  border-radius: 10px;
-  padding: 12px 18px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.send {
-  background: var(--gold);
-  color: var(--deep);
-}
-
-.end {
-  background: transparent;
-  color: var(--gold-light);
-  border: 1px solid var(--gold);
-  padding: 8px 12px;
-  font-size: 12px;
-}
-
-.note {
-  text-align: center;
-  color: var(--gold-light);
-  font-size: 11px;
-  margin: 10px 0 0;
-}
-
-@media(max-width: 700px) {
-  .workspace { grid-template-columns: 1fr; }
-  .sidebar { border-right: none; border-bottom: 1px solid var(--gold); }
-  .chat-area { min-height: 65vh; }
-}
+:root{--royal:#173B75;--deep:#102B55;--blue:#28558E;--pale:#DCEBFA;--light:#C7DDF3;--gold:#D5AD55;--gold-light:#E9CD8D}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--pale);color:var(--deep)}
+header{background:var(--royal);color:white;padding:18px 22px;border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h2{margin:0}header p{margin:5px 0 0;color:var(--gold-light);font-size:13px}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.logout{background:transparent;color:var(--gold-light);border:1px solid var(--gold)}
+#loginPanel{max-width:440px;margin:55px auto;padding:25px;background:var(--light);border:1px solid var(--gold);border-radius:14px}
+#loginPanel input{display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #9bb8d8;border-radius:8px;font:inherit}
+.primary{background:var(--gold);color:var(--deep)}
+#loginMessage,#pageMessage{font-size:13px;line-height:1.5}
+.workspace{display:grid;grid-template-columns:310px 1fr;min-height:calc(100vh - 80px)}
+.sidebar{padding:18px;background:var(--light);border-right:1px solid var(--gold)}
+.sidebar h3{margin-top:0}
+.session-list{display:flex;flex-direction:column;gap:9px}
+.session-item{width:100%;text-align:left;background:var(--pale);border:1px solid var(--gold);color:var(--deep);padding:13px;border-radius:10px}
+.session-item.selected{outline:2px solid var(--royal);background:#b9d3ee}
+.session-item small{display:block;margin-top:5px;color:var(--blue);font-weight:normal}
+.chat-area{display:flex;flex-direction:column;min-width:0;min-height:calc(100vh - 80px)}
+.chat-header{background:var(--light);padding:17px;border-bottom:1px solid var(--gold)}
+.chat-header h3{margin:0 0 5px}.chat-header p{margin:0;font-size:12px;color:var(--blue)}
+.messages{flex:1;padding:20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:300px}
+.message{padding:12px 15px;border-radius:13px;max-width:78%;font-size:14px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.message.client{background:var(--gold-light);align-self:flex-start;border-bottom-left-radius:3px}
+.message.listener{background:var(--royal);color:white;align-self:flex-end;border-bottom-right-radius:3px}
+.time{display:block;font-size:10px;text-align:right;margin-top:6px;opacity:.75}
+.reply-area{background:var(--royal);padding:15px}
+.reply-row{display:flex;gap:10px}
+textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;padding:12px;border:0;border-radius:9px;font:inherit}
+.send{background:var(--gold);color:var(--deep)}
+.note{text-align:center;color:var(--gold-light);font-size:11px;margin:9px 0 0}
+.empty{color:var(--blue);font-size:13px;line-height:1.5}
+@media(max-width:700px){.workspace{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--gold)}.chat-area{min-height:65vh}.message{max-width:90%}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div>
-    <h2>Chatlyfriend</h2>
-    <p>Listener Workspace · You deserve to be heard.</p>
-  </div>
-  <button class="end" onclick="alert('Login and logout security will be connected later.')">
-    Logout
-  </button>
+  <div><h2>Chatlyfriend</h2><p>Listener Workspace · You deserve to be heard.</p></div>
+  <button class="logout" id="logoutButton" hidden>Log out</button>
 </header>
 
-<div class="workspace">
+<section id="loginPanel" hidden>
+  <h2>Listener sign in</h2>
+  <p>Sign in with the email and password for your Chatlyfriend listener account.</p>
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="Listener email" autocomplete="username" required>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Sign in</button>
+  </form>
+  <p id="loginMessage" aria-live="polite"></p>
+</section>
 
+<main class="workspace" id="workspace" hidden>
   <aside class="sidebar">
     <h3>Your conversations</h3>
-
-    <div class="client-card">
-      <strong>Client conversation</strong>
-      <small>Waiting for connection</small>
+    <button class="primary" id="refreshButton" type="button">Refresh conversations</button>
+    <p id="pageMessage" aria-live="polite"></p>
+    <div class="session-list" id="sessionList">
+      <p class="empty">Loading your assigned conversations…</p>
     </div>
-
-    <p style="font-size:12px;color:#28558E;">
-      Assigned conversations will appear here once connected to the booking system.
-    </p>
   </aside>
-
-  <main class="chat-area">
-
+  <section class="chat-area">
     <div class="chat-header">
-      <h3>Client conversation</h3>
-      <p id="status">Awaiting client connection</p>
+      <h3 id="chatTitle">Select a conversation</h3>
+      <p id="chatStatus">Only paid, active conversations assigned to your account appear here.</p>
     </div>
-
-    <div class="messages" id="messages">
-      <div class="message client">
-        Hello, I'm really having a hard time. I'm glad to be here.
-        <span class="time">Example message</span>
-      </div>
-
-      <div class="message listener">
-        Welcome to Chatlyfriend. How are you feeling today?
-        I'm happy to be your chatfriend. I'm here for you. ❤️
-        <span class="time">Example reply</span>
-      </div>
+    <div class="messages" id="messages" aria-live="polite">
+      <p class="empty">Choose a conversation to load its messages.</p>
     </div>
-
-    <div class="reply-area">
+    <form class="reply-area" id="replyForm">
       <div class="reply-row">
-        <textarea id="reply" placeholder="Write your reply..." maxlength="3000"></textarea>
-        <button class="send" id="sendButton">Send</button>
+        <textarea id="reply" placeholder="Write your reply…" maxlength="5000" disabled></textarea>
+        <button class="send" id="sendButton" type="submit" disabled>Send</button>
       </div>
+      <p class="note">Listen with care. Respond without judgment.</p>
+    </form>
+  </section>
+</main>
 
-      <p class="note">
-        Listen with care. Respond without judgment.
-      </p>
-    </div>
-
-  </main>
-
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const messages = document.getElementById("messages");
-const reply = document.getElementById("reply");
+"use strict";
 
-function sendReply() {
-  const value = reply.value.trim();
-  if (!value) return;
+const SUPABASE_URL = "https://qjkfpgrtbpyngectvpyx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_W7Ibe5HSUugPbl1SpyoMFw_rzoag2l8";
+const API_URL = SUPABASE_URL + "/functions/v1/chatlyfriend-api";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-  const bubble = document.createElement("div");
-  bubble.className = "message listener";
-  bubble.appendChild(document.createTextNode(value));
+const loginPanel = document.getElementById("loginPanel");
+const workspace = document.getElementById("workspace");
+const loginMessage = document.getElementById("loginMessage");
+const pageMessage = document.getElementById("pageMessage");
+const sessionList = document.getElementById("sessionList");
+const messagesBox = document.getElementById("messages");
+const replyBox = document.getElementById("reply");
+const sendButton = document.getElementById("sendButton");
+const chatTitle = document.getElementById("chatTitle");
+const chatStatus = document.getElementById("chatStatus");
+const logoutButton = document.getElementById("logoutButton");
 
-  const time = document.createElement("span");
-  time.className = "time";
-  time.textContent = new Date().toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit"
+let accessToken = "";
+let sessions = [];
+let selectedSessionId = "";
+let pollHandle = null;
+let messagePollHandle = null;
+let loadingMessages = false;
+
+async function api(action, values = {}) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_PUBLISHABLE_KEY,
+      "Authorization": "Bearer " + accessToken
+    },
+    body: JSON.stringify({ action, ...values })
   });
-
-  bubble.appendChild(time);
-  messages.appendChild(bubble);
-
-  reply.value = "";
-  messages.scrollTop = messages.scrollHeight;
-  reply.focus();
+  let result;
+  try { result = await response.json(); }
+  catch { throw new Error("The server returned an unreadable response."); }
+  if (!response.ok || result.success === false) {
+    throw new Error(result.error || "The request could not be completed.");
+  }
+  return result;
 }
 
-document.getElementById("sendButton").addEventListener("click", sendReply);
+function showSignedOut(message = "") {
+  if (pollHandle) clearInterval(pollHandle);
+  if (messagePollHandle) clearInterval(messagePollHandle);
+  pollHandle = null;
+  messagePollHandle = null;
+  accessToken = "";
+  sessions = [];
+  selectedSessionId = "";
+  workspace.hidden = true;
+  logoutButton.hidden = true;
+  loginPanel.hidden = false;
+  loginMessage.textContent = message;
+}
 
-reply.addEventListener("keydown", function(event) {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendReply();
+function formatDate(value) {
+  if (!value) return "Time unavailable";
+  return new Date(value).toLocaleString();
+}
+
+function renderSessions() {
+  if (!sessions.length) {
+    sessionList.innerHTML = '<p class="empty">You have no paid active conversations assigned at the moment. New assignments will appear here.</p>';
+    return;
+  }
+  sessionList.innerHTML = "";
+  sessions.forEach((session, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "session-item" + (session.id === selectedSessionId ? " selected" : "");
+    const title = document.createElement("strong");
+    title.textContent = "Conversation " + (index + 1);
+    const detail = document.createElement("small");
+    detail.textContent = "Started: " + formatDate(session.created_at);
+    button.append(title, detail);
+    button.addEventListener("click", () => selectSession(session.id));
+    sessionList.appendChild(button);
+  });
+}
+
+async function loadSessions(keepSelection = true) {
+  try {
+    const previous = keepSelection ? selectedSessionId : "";
+    const result = await api("listener_sessions");
+    sessions = Array.isArray(result.sessions) ? result.sessions : [];
+    if (!sessions.some(s => s.id === previous)) selectedSessionId = "";
+    renderSessions();
+    if (selectedSessionId) {
+      await loadMessages();
+    } else if (sessions.length) {
+      await selectSession(sessions[0].id);
+    } else {
+      chatTitle.textContent = "No active conversation";
+      chatStatus.textContent = "Waiting for a paid client to be assigned to you.";
+      messagesBox.innerHTML = '<p class="empty">Your assigned conversations will appear here when available.</p>';
+      replyBox.disabled = true;
+      sendButton.disabled = true;
+    }
+    pageMessage.textContent = sessions.length + " active conversation(s).";
+  } catch (error) {
+    pageMessage.textContent = error.message;
+    if (/login|authentication|listener account|not currently active|expired/i.test(error.message)) {
+      showSignedOut(error.message + " Please sign in again or contact the administrator.");
+    }
+  }
+}
+
+async function selectSession(sessionId) {
+  selectedSessionId = sessionId;
+  const session = sessions.find(s => s.id === sessionId);
+  if (!session) return;
+  renderSessions();
+  chatTitle.textContent = "Client conversation";
+  chatStatus.textContent = "Paid session · Ends " + formatDate(session.ends_at);
+  replyBox.disabled = false;
+  sendButton.disabled = false;
+  await loadMessages();
+}
+
+function renderMessages(items) {
+  const nearBottom = messagesBox.scrollHeight - messagesBox.scrollTop - messagesBox.clientHeight < 80;
+  messagesBox.innerHTML = "";
+  if (!items || !items.length) {
+    messagesBox.innerHTML = '<p class="empty">No messages yet. You can send the first reply.</p>';
+    return;
+  }
+  items.forEach(item => {
+    const bubble = document.createElement("div");
+    bubble.className = "message " + (item.sender_role === "listener" ? "listener" : "client");
+    bubble.appendChild(document.createTextNode(item.message || ""));
+    const time = document.createElement("span");
+    time.className = "time";
+    time.textContent = item.created_at ? new Date(item.created_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) : "";
+    bubble.appendChild(time);
+    messagesBox.appendChild(bubble);
+  });
+  if (nearBottom) messagesBox.scrollTop = messagesBox.scrollHeight;
+}
+
+async function loadMessages() {
+  if (!selectedSessionId || loadingMessages) return;
+  loadingMessages = true;
+  try {
+    const result = await api("listener_messages", { session_id: selectedSessionId });
+    renderMessages(result.messages || []);
+  } catch (error) {
+    pageMessage.textContent = error.message;
+  } finally {
+    loadingMessages = false;
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  loginMessage.textContent = "Signing in…";
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if (error) {
+    loginMessage.textContent = "Sign in failed: " + error.message;
+    return;
+  }
+  await startWorkspace(data.session);
+});
+
+async function startWorkspace(session) {
+  if (!session?.access_token) {
+    showSignedOut("Your login session was not found. Please sign in again.");
+    return;
+  }
+  accessToken = session.access_token;
+  loginPanel.hidden = true;
+  workspace.hidden = false;
+  logoutButton.hidden = false;
+  pageMessage.textContent = "Loading assigned conversations…";
+  await loadSessions(false);
+  if (pollHandle) clearInterval(pollHandle);
+  if (messagePollHandle) clearInterval(messagePollHandle);
+  pollHandle = setInterval(() => loadSessions(true), 15000);
+  messagePollHandle = setInterval(() => loadMessages(), 4000);
+}
+
+document.getElementById("refreshButton").addEventListener("click", () => loadSessions(true));
+
+document.getElementById("replyForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const message = replyBox.value.trim();
+  if (!message || !selectedSessionId || sendButton.disabled) return;
+  sendButton.disabled = true;
+  pageMessage.textContent = "Sending message…";
+  try {
+    await api("listener_send_message", { session_id: selectedSessionId, message });
+    replyBox.value = "";
+    await loadMessages();
+    pageMessage.textContent = "Message delivered.";
+  } catch (error) {
+    pageMessage.textContent = "Message not sent: " + error.message;
+  } finally {
+    sendButton.disabled = false;
+    replyBox.focus();
   }
 });
-</script>
 
+logoutButton.addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+  showSignedOut("You have signed out.");
+});
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  if (session?.access_token && loginPanel.hidden) {
+    accessToken = session.access_token;
+  }
+});
+
+(async function initialise() {
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) {
+    showSignedOut(error.message);
+    return;
+  }
+  if (data.session) {
+    await startWorkspace(data.session);
+  } else {
+    showSignedOut();
+  }
+})();
+</script>
 </body>
 </html>
