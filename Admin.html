@@ -295,7 +295,7 @@ $("forgotPasswordLink").addEventListener("click",async event=>{
   $("loginMessage").textContent="Sending password recovery email…";
 
   const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
-    redirectTo:window.location.origin+"/reset-password.html"
+    redirectTo:"https://chatlyfriend.netlify.app/reset-password.html"
   });
 
   $("loginMessage").textContent=error
