@@ -241,7 +241,7 @@
     async function loadListeners() {
       try {
         const { data, error } = await supabaseClient
-          .from("listeners")
+          .from("available_listeners")
           .select("id, name, status")
           .eq("status", "available")
           .order("name");
