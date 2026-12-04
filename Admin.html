@@ -44,6 +44,8 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     <input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
     <button type="submit">Sign in</button>
   </form>
+    </form>
+  <p><a href="#" id="forgotPasswordLink">Forgot Password?</a></p>
   <p id="loginMessage" aria-live="polite"></p>
 </section>
 
@@ -279,7 +281,27 @@ $("sessionTable").addEventListener("click",async event=>{
     await refreshDashboard();
   }catch(error){$("pageMessage").textContent="Session update failed: "+error.message;}
 });
+$("forgotPasswordLink").addEventListener("click",async event=>{
+  event.preventDefault();
 
+  const email=$("adminEmail").value.trim();
+
+  if(!email){
+    $("loginMessage").textContent="Enter your administrator email address first.";
+    $("adminEmail").focus();
+    return;
+  }
+
+  $("loginMessage").textContent="Sending password recovery email…";
+
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+    redirectTo:window.location.origin+"/reset-password.html"
+  });
+
+  $("loginMessage").textContent=error
+    ?"Could not send recovery email: "+error.message
+    :"If this email belongs to an account, a password recovery link has been sent. Check your inbox.";
+});
 (async()=>{
   const {data,error}=await supabaseClient.auth.getSession();
   if(error){showLogin(error.message);return;}
